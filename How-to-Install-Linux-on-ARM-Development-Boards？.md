@@ -1,5 +1,5 @@
 Installing Linux on an ARM development board can be complex, but this detailed guide will walk you through each step from preparation to booting Linux.
-1. Preparation​
+## 1. Preparation​
 Before you start, gather the following tools and software:
 A computer running Linux
 An [ARM-based development board](https://neardi.cn/arm-based-development-boards/)
@@ -18,26 +18,28 @@ Code:
 `$ sudo fdisk -l`
 
 This lists all disk devices. Identify the device node for your SD card (e.g., /dev/sdb).
-2. Unmount all partitions on the SD card:
+
+## 2. Unmount all partitions on the SD card:
 Code:
 `$ sudo umount /dev/sdb*`
 
-3.Create a new partition table and partition:
+## 3.Create a new partition table and partition:
 Code:
 `$ sudo fdisk /dev/sdb`
 
 Use the n command to create a new partition, set it to Linux filesystem type using the t command, and save with the w command.
-4. Format the partition:
+
+## 4. Format the partition:
 Code:
 `$ sudo mkfs.ext4 /dev/sdb1`
 
-5. Create a mount point and mount the partition:
+## 5. Create a mount point and mount the partition:
 Code:
 `$ sudo mkdir /mnt/sdcard
 $ sudo mount /dev/sdb1 /mnt/sdcard`
 
 
-6. Extract the root filesystem to the SD card:
+## 6. Extract the root filesystem to the SD card:
 Code:
 `$ sudo tar zxvf rootfs.tar.gz -C /mnt/sdcard`
 
@@ -53,21 +55,25 @@ Code:
 `$ fdisk -l`
 
 Note the path for later use.
+
 4. Install the bootloader to the SD card:
 Code:
 `$ sudo dd if=u-boot-sunxi-with-spl.bin of=/dev/sdX bs=1024 seek=8`
 
 Replace u-boot-sunxi-with-spl.bin with your bootloader file path and /dev/sdX with your SD card’s device node. Then, reinsert the SD card into the board.
+
 5. Copy the kernel image to the boot SD card:
 Code:
 `$ sudo cp zImage /mnt/sdcard/boot`
 
 Replace zImage with your actual kernel image file path.
+
 6. Copy the device tree file:
 Code:
 `$ sudo cp sun8i-h3-orangepi-one.dtb /mnt/sdcard/boot`
 
 Replace with your device tree file path.
+
 7. Create a boot.cmd file in the /mnt/sdcard/boot directory and add:
 Code:
 `setenv bootargs console=ttyS0,115200 root=/dev/mmcblk0p1 rootwait panic=10
@@ -77,6 +83,7 @@ bootz 0x4000000 - 0x42000000`
 
 
 Save and close the file.
+
 8. Compile boot.cmd into a binary:
 Code:
 `$ sudo mkimage -C none -A arm -T script -d boot.cmd boot.scr`
